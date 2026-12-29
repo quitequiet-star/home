@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20568c">
+<meta name="description" content="quitequiet-star 的个人主页。绫波丽与海，白昼与星夜。">
+<title>quitequiet-star · 海风来信</title>
+<link rel="icon" type="image/png" href="icon.png">
+<script>
+(function () {
+  let pref = 'auto';
+  try { pref = localStorage.getItem('seaside-mode') || 'auto' } catch {}
+  if (!['auto','light','dark'].includes(pref)) pref='auto';
+  const d=document.documentElement;
+  d.dataset.pref=pref;
+  d.dataset.mode=(pref==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : pref);
+  d.classList.add('js');
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--fg:#fff;--water:#235d9c;--tone:rgba(7,53,105,.24);--mist:rgba(159,215,255,.14);--rim:rgba(255,255,255,.56);--glint:rgba(255,255,255,.87);--shadow:rgba(2,29,66,.23);--sill:rgba(184,229,255,.29);--ink:#123b5f;--wall:url(day.webp);--frame:clamp(22px,4.4vw,85px);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+:root[data-mode=dark]{color-scheme:dark;--water:#0c1b39;--tone:rgba(5,24,53,.42);--mist:rgba(88,123,185,.11);--rim:rgba(228,241,255,.35);--glint:rgba(222,246,255,.64);--shadow:rgba(1,8,27,.49);--sill:rgba(130,173,231,.19);--ink:#163052;--wall:url(night.webp)}
+body{padding:0;margin:0;font-family:var(--font);color:var(--fg);background:var(--water);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;padding:0;border:0;background:transparent;display:inline-grid;place-items:center}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:5px;box-shadow:0 0 0 7px #235a94}
+button svg,a svg{display:block;flex:none}
+svg{stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;display:block}
+.sky{position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:82% 25%;pointer-events:none}
+.sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,42,88,.23),transparent 22%,transparent 75%,rgba(3,28,56,.44)),linear-gradient(90deg,rgba(3,44,94,.21),transparent 66%)}
+[data-mode=dark] .sky::after{background:linear-gradient(120deg,rgba(9,20,49,.12),transparent 62%)}
+.shell{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:28px;padding:max(env(safe-area-inset-top),clamp(23px,4vh,50px)) var(--frame) max(env(safe-area-inset-bottom),clamp(23px,4vh,50px))}
+header,footer,.brand,.tools,.step,.actions,.nameplate,.clock,.identity,.stamp{display:flex;align-items:center}
+header,footer,.identity{justify-content:space-between;gap:16px}
+.brand{gap:14px;text-shadow:0 2px 10px #13355855;letter-spacing:.05em;font-size:1.03rem;font-weight:600}
+.brand svg{width:43px;height:35px;fill:white;stroke:none;filter:drop-shadow(0 3px 7px #07305633)}
+.brand .han{letter-spacing:.17em}
+.tools{gap:12px}
+.glass{background:radial-gradient(ellipse 115% 98% at -15% -15%,rgba(255,255,255,.28),transparent 68%),linear-gradient(130deg,var(--mist) 20%,transparent 55%,var(--mist)),var(--tone);-webkit-backdrop-filter:blur(22px) saturate(135%);backdrop-filter:blur(22px) saturate(135%);border:1px solid var(--rim);box-shadow:inset 0 1px 1px var(--glint),inset 1px 0 2px rgba(228,250,255,.23),inset 0 -1px 2px var(--sill),inset 0 -12px 23px -23px var(--glint),0 12px 38px -15px var(--shadow),0 2px 8px -5px var(--shadow)}
+.step{border-radius:40px;padding:4px;gap:2px}
+.step button,.round{border-radius:50%;width:39px;height:39px}
+.step button:is(:hover,:focus-visible),.copy:hover,.round:hover{background-color:rgba(255,255,255,.23)}
+.step button[aria-pressed=true]{background:#f6fbff;color:var(--ink);box-shadow:0 2px 8px #132e542e}
+.step svg{width:19px;height:19px}
+.round{width:49px;height:49px}
+main{display:flex;align-items:center;padding-left:clamp(0px,3.9vw,88px)}
+.panel{position:relative;width:min(33rem,48vw);padding:clamp(25px,3vw,49px);border-radius:37px;isolation:isolate;text-shadow:0 2px 12px rgba(6,26,60,.23);box-shadow:inset 1px 2px 2px rgba(245,253,255,.41),inset 0 0 0 3px rgba(209,248,255,.062),inset -2px -2px 4px rgba(207,237,255,.25),inset 0 -35px 47px -45px rgba(233,248,255,.45),0 23px 75px -16px var(--shadow),0 9px 16px -13px rgba(5,29,70,.29)}
+.panel:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(149deg,rgba(40,104,151,.06),rgba(6,52,104,.24) 75%,rgba(42,73,116,.14));pointer-events:none}
+.panel:after{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,var(--glint),transparent 26%,transparent 60%,var(--glint) 82%,transparent);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.portrait{padding:4px;width:clamp(72px,6.2vw,92px);aspect-ratio:1;flex:none;display:block;border-radius:50%;background:linear-gradient(145deg,white,rgba(255,255,255,.17) 53%,rgba(255,255,255,.68));box-shadow:0 6px 19px rgba(0,30,73,.19),inset 0 0 0 1px #ffffff77}
+.portrait img{display:block;width:100%;height:auto;border-radius:inherit}
+.copy{border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffff40;background:rgba(227,247,255,.09);border-radius:50%;height:44px;width:44px}
+h1{font-size:clamp(2.15rem,3.72vw,3.6rem);font-weight:650;line-height:1.15;letter-spacing:-.052em;margin:25px 0 13px;white-space:nowrap}
+.line{font-size:clamp(1rem,1.24vw,1.15rem);font-weight:450;line-height:1.75;letter-spacing:.08em;margin:0;text-shadow:0 1px 7px rgba(0,38,68,.38)}
+.line .night,[data-mode=dark] .line .day{display:none}
+[data-mode=dark] .line .night{display:inline}
+.actions{gap:12px;flex-wrap:wrap;margin-top:32px}
+.actions a{min-height:49px;border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 23px;font-weight:600;font-size:1rem;text-shadow:none;white-space:nowrap}
+.actions a:first-child{background:linear-gradient(#fff,#e7f4ff);color:var(--ink);border:1px solid white;box-shadow:inset 0 -2px 3px #82b8ea38,0 4px 15px rgba(7,37,68,.12)}
+.actions a:last-child{border:1px solid #fff9;box-shadow:inset 0 1px 1px #fff5,0 4px 17px -12px #12467366;background:rgba(22,61,111,.19)}
+.actions a:first-child:hover{background:white}
+.actions a:last-child:hover{background:rgba(10,53,100,.4)}
+.actions svg{width:19px;height:19px}
+footer{font-size:.89rem;letter-spacing:.055em;text-shadow:0 2px 8px rgba(0,19,45,.9)}
+.clock,.stamp{gap:12px}
+.clock time{font-variant-numeric:tabular-nums;letter-spacing:.09em}
+.stamp{letter-spacing:.23em;font-weight:500}
+.stamp .roman{font-size:.79rem;letter-spacing:.2em}
+#notice{position:fixed;left:50%;bottom:max(36px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:1rem;background:rgba(7,28,54,.93);border-radius:25px;padding:12px 20px;z-index:4;box-shadow:0 5px 20px #05203f42}
+#notice:empty,[hidden],:root:not(.js) .tools,:root:not(.js) .copy,:root:not(.js) .clock{display:none}
+body.scenic .panel,body.scenic .brand,body.scenic footer,body.scenic .step{visibility:hidden}
+body.scenic .sky:after{display:none}
+body.scenic .round{opacity:.65}
+body.scenic .round:focus,body.scenic .round:hover{opacity:1}
+body:not(.scenic) .return,body.scenic .scene{display:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background-color:rgba(14,60,111,.78)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background-color:#153860;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:1050px){main{padding-left:1.8vw}.panel{width:min(55vw,30rem)}.actions a{padding-inline:17px}.sky{background-position:86% 20%}}
+@media(max-width:760px),(max-aspect-ratio: 4/5){
+  .shell{gap:20px;padding:min(5.5vw,30px) min(5vw,32px) max(env(safe-area-inset-bottom),22px)}
+  .sky{background-position:95% top}
+  .brand{gap:8px;font-size:.91rem}.brand svg{width:33px}
+  .tools{gap:8px}.step{padding:3px}.step button{width:34px;height:34px}
+  .round{width:42px;height:42px}.tools svg{width:17px;height:17px}
+  main{align-items:flex-end;padding:0;justify-content:flex-start;min-height:clamp(26rem,75svh,55rem)}
+  .panel{width:min(100%,28rem);border-radius:29px;padding:clamp(22px,6vw,30px);background-color:rgba(8,46,91,.43)}
+  .portrait{width:62px;padding:3px}.copy{width:41px;height:41px}
+  h1{margin:17px 0 7px;font-size:clamp(1.94rem,8.7vw,2.75rem)}
+  .line{font-size:1rem;letter-spacing:.025em;line-height:1.7}
+  .actions{gap:9px;margin-top:22px;flex-wrap:nowrap}
+  .actions a{min-height:46px;padding:0 15px;font-size:.94rem;gap:7px}
+  .stamp .roman{display:none}.clock{gap:8px}footer{font-size:.84rem}
+}
+@media (max-width:385px){.brand .han{font-size:.82rem;letter-spacing:.08em}.brand svg{width:27px}.actions a{font-size:.88rem;padding:0 12px}.actions svg{width:17px}.panel{padding:20px}.line{letter-spacing:0;font-size:.945rem}}
+@media (max-width:340px){.brand .han{display:none}.actions a{padding:0 9px}.actions{gap:6px}.actions a svg{width:14px}.line{font-size:.9rem}}
+@media (max-height:665px) and (orientation:landscape){.shell{padding-block:15px;gap:15px}.panel{padding:24px 29px;width:min(58vw,28rem)}main{align-items:center;min-height:0}.portrait{width:58px}h1{margin:13px 0 6px;font-size:clamp(1.7rem,4.2vw,2.4rem)}.actions{margin-top:19px;flex-wrap:wrap}.actions a{padding-inline:16px;min-height:42px;font-size:.91rem}.line{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="sky" role="img" aria-label="绫波丽站在海边的栏杆旁，朝海面望去"></div>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 56 36" aria-hidden="true"><path d="M0 8c12-1 21 2 28 9C37 10 47 7 56 9 44 12 34 17 28 26 22 18 14 13 0 8Z"/><path opacity=".67" d="M29 2q7-1 12 3 7-5 14-4-9 3-14 9-4-5-12-8Z"/></svg>
+      <span class="han">海风来信</span>
+    </div>
+    <div class="tools">
+      <div class="glass step" role="group" aria-label="选择光景">
+        <button aria-label="白昼" title="白昼" data-choice="light"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg></button>
+        <button aria-label="星夜" title="星夜" data-choice="dark"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg></button>
+        <button aria-label="跟随系统" title="跟随系统" data-choice="auto"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13.5" rx="2.2"/><path d="M12 17.5V21m-4 0h8"/></svg></button>
+      </div>
+      <button type="button" class="round glass" id="view" aria-pressed="false" aria-label="欣赏原画" title="欣赏原画">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="scene"><path d="M2.5 9V5A2.5 2.5 0 0 1 5 2.5h4m6 0h4A2.5 2.5 0 0 1 21.5 5v4m0 6v4a2.5 2.5 0 0 1-2.5 2.5h-4m-6 0H5A2.5 2.5 0 0 1 2.5 19v-4"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="return"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </header>
+  <main><article class="glass panel" aria-label="个人名片">
+    <div class="identity">
+      <div class="portrait"><img src="portrait.webp" width="300" height="300" alt="蓝天下站在栏杆边的人"></div>
+      <button type="button" id="copy" class="copy" title="复制本页链接" aria-label="复制本页链接">
+        <svg width="21" height="21" viewBox="0 0 24 24"><path d="M9 15l6-6m-8.7 2.3-2 2A4.55 4.55 0 0 0 10.7 20l3.4-3.4m-4.2-9.2 3.4-3.4a4.55 4.55 0 1 1 6.4 6.5l-2 2"/></svg>
+      </button>
+    </div>
+    <h1>quitequiet-star</h1>
+    <p class="line"><span class="day">风吹过栏杆，云慢慢靠岸。</span><span class="night">月光落在栏杆上，海也安静了。</span></p>
+    <div class="actions">
+      <a href="https://github.com/quitequiet-star">
+        <svg viewBox="0 0 24 24" style="stroke:none;fill:currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.79-.25.79-.56v-2.22c-3.23.7-3.91-1.38-3.91-1.38-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.09 0 0 .98-.31 3.19 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.18-1.2 3.18-1.2.64 1.61.24 2.8.12 3.09.74.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.27c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        GitHub 主页
+      </a>
+      <a href="https://github.com/quitequiet-star?tab=repositories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2.5 2.5 0 0 1 2.5-2.5H20V17H6.5A2.5 2.5 0 0 0 4 19.5c0 1.2.8 2 2.3 2H20V17M9 2.5v7l2.5-2 2.5 2v-7"/></svg>
+        代码仓库
+      </a>
+    </div>
+  </article></main>
+  <footer>
+    <div class="clock">
+      <svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M1 6q4-4 8 0t8 0 8 0 6 0M1 12q4-4 8 0t8 0 8 0 6 0"/></svg>
+      <time id="time"></time><span id="zone">当地时间</span>
+    </div>
+    <div class="stamp"><span lang="ja">綾波レイ</span><span class="roman">REI AYANAMI</span></div>
+  </footer>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>
+const d=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)');
+const buttons=document.querySelectorAll('[data-choice]');
+function show(pref){
+ d.dataset.pref=pref;
+ d.dataset.mode=pref==='auto'?(mq.matches?'dark':'light'):pref;
+ document.querySelector('meta[name="theme-color"]').content=d.dataset.mode==='dark'?'#0d203e':'#20568c';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===pref)));
+}
+buttons.forEach(b=>b.onclick=()=>{show(b.dataset.choice);try{localStorage.setItem('seaside-mode',b.dataset.choice)}catch{}});
+show(d.dataset.pref);
+if(mq.addEventListener)mq.addEventListener('change',()=>{if(d.dataset.pref==='auto')show('auto')});
+const view=document.getElementById('view');
+function scenic(on){
+ document.body.classList.toggle('scenic',on);
+ view.title=on?'返回主页':'欣赏原画';
+ view.setAttribute('aria-label',view.title);
+ view.setAttribute('aria-pressed',String(on));
+}
+view.onclick=()=>scenic(!document.body.classList.contains('scenic'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')scenic(false)});
+const note=document.getElementById('notice');let timer;
+document.getElementById('copy').onclick=async()=>{
+ const url=location.origin+location.pathname;
+ try{await navigator.clipboard.writeText(url);note.textContent='主页链接已复制';clearTimeout(timer);timer=setTimeout(()=>note.textContent='',2200)}
+ catch{window.prompt('复制主页链接',url)}
+};
+const clock=document.getElementById('time');
+function tick(){const t=new Date();clock.textContent=t.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});clock.dateTime=t.toISOString()}
+tick();setInterval(tick,10000);
+</script>
+</body>
+</html>
